@@ -6,19 +6,15 @@ import { JournalisticImporterSettings } from './models/JournalisticImporterSetti
 
 export default class JournalisticImporter extends Plugin {
 	settings: JournalisticImporterSettings;
-	controller: AppController;
 
 	async onload() {
 		await this.loadSettings();
 
-		this.controller = new AppController(
-			this.app,
-			new JournalisticExport()
-		);
-
 		// Left ribbon icon
-		const ribbonIconEl = this.addRibbonIcon('import', 'Import journalistic data', (evt: MouseEvent) => {
-			this.controller.start();
+		this.addRibbonIcon('import', 'Import journalistic data', () => {
+			// Closing the modal empties its form. Start each import with a fresh view and file.
+			const controller = new AppController(this.app, new JournalisticExport());
+			controller.start();
 		});
 
 	}
